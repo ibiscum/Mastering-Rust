@@ -13,10 +13,7 @@ enum Direction {
 
 #[allow(dead_code)]
 enum PlayerAction {
-    Move {
-        direction: Direction,
-        speed: u8,
-    },
+    Move { direction: Direction, speed: u8 },
     Wait,
     Attack(Direction),
 }
@@ -35,9 +32,10 @@ fn main() {
         match action {
             PlayerAction::Wait => println!("Player wants to wait"),
             PlayerAction::Move { direction, speed } => {
-                println!("Player wants to move in direction {:?} with speed {}",
-                         direction,
-                         speed)
+                println!(
+                    "Player wants to move in direction {:?} with speed {}",
+                    direction, speed
+                )
             }
             PlayerAction::Attack(direction) => {
                 println!("Player wants to attack direction {:?}", direction)
