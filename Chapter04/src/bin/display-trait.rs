@@ -1,4 +1,4 @@
-use std::fmt::{Formatter, Display, Result};
+use std::fmt::{Display, Formatter, Result};
 
 struct Money<T> {
     pub(crate) amount: T,
@@ -12,7 +12,10 @@ impl<T: Display> Display for Money<T> {
 }
 
 fn main() {
-    let money = Money { amount: 42, currency: "EUR".to_string() };
+    let money = Money {
+        amount: 42,
+        currency: "EUR".to_string(),
+    };
     println!("Displaying money: {}", money);
 }
 
@@ -22,10 +25,10 @@ mod tests {
 
     #[test]
     fn money_displays_amount_and_currency() {
-        let money = Money { amount: 42, currency: "EUR".to_string() };
+        let money = Money {
+            amount: 42,
+            currency: "EUR".to_string(),
+        };
         assert_eq!(format!("{}", money), "42 EUR");
     }
 }
-
-
-

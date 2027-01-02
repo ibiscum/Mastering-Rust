@@ -6,4 +6,4 @@ authors.workspace = true
 license.workspace = true
 
 [dependencies]
-hyper = { workspace = true }
+hyper = "0.10"
